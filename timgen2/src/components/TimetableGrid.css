@@ -1,0 +1,355 @@
+/* Timetable Container */
+.timetable-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header Section */
+.timetable-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 3px solid #4a90e2;
+}
+
+.timetable-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.timetable-info {
+  display: flex;
+  gap: 1rem;
+}
+
+.info-badge {
+  padding: 0.5rem 1rem;
+  background: white;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #667eea;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+}
+
+/* Timetable Wrapper */
+.timetable-wrapper {
+  overflow-x: auto;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  padding: 1rem;
+}
+
+/* Table Styles */
+.timetable-grid {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 900px;
+}
+
+/* Table Header */
+.timetable-grid thead tr {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.time-column-header,
+.day-header {
+  padding: 1.25rem 1rem;
+  text-align: center;
+  color: white;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.time-column-header {
+  width: 140px;
+  border-top-left-radius: 12px;
+}
+
+.day-header {
+  min-width: 150px;
+}
+
+.day-header:last-child {
+  border-top-right-radius: 12px;
+}
+
+.day-name {
+  display: block;
+  font-size: 1rem;
+}
+
+.day-short {
+  display: none;
+  font-size: 0.875rem;
+}
+
+/* Time Cell */
+.time-cell {
+  background: #f8f9fa;
+  padding: 1rem;
+  border-right: 2px solid #e9ecef;
+  font-weight: 600;
+  text-align: center;
+  color: #495057;
+  position: sticky;
+  left: 0;
+  z-index: 5;
+}
+
+.time-display {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.time-main {
+  font-size: 0.95rem;
+  color: #2c3e50;
+}
+
+.time-duration {
+  font-size: 0.75rem;
+  color: #6c757d;
+  font-weight: 400;
+}
+
+/* Time Row */
+.time-row {
+  transition: background-color 0.2s ease;
+}
+
+.time-row:hover {
+  background-color: #f8f9fa;
+}
+
+.time-row:nth-child(even) {
+  background-color: #fafbfc;
+}
+
+/* Schedule Cell */
+.schedule-cell {
+  padding: 0.75rem;
+  border: 1px solid #e9ecef;
+  min-height: 80px;
+  vertical-align: top;
+  transition: all 0.3s ease;
+  position: relative;
+  cursor: pointer;
+}
+
+.schedule-cell:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+
+.schedule-cell.filled {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.schedule-cell.empty {
+  background: white;
+  color: #adb5bd;
+}
+
+.schedule-cell.hovered {
+  border: 2px solid #667eea;
+}
+
+/* Cell Content */
+.cell-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+}
+
+.subject-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+  line-height: 1.3;
+}
+
+.teacher-name {
+  font-size: 0.8rem;
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+.room-info {
+  font-size: 0.75rem;
+  opacity: 0.85;
+  font-style: italic;
+}
+
+.class-type {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-top: 0.25rem;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.class-type.lecture {
+  background: rgba(52, 152, 219, 0.3);
+}
+
+.class-type.lab {
+  background: rgba(46, 204, 113, 0.3);
+}
+
+.class-type.tutorial {
+  background: rgba(241, 196, 15, 0.3);
+}
+
+.empty-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 1.5rem;
+  color: #dee2e6;
+}
+
+/* Legend */
+.timetable-legend {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: white;
+  border-radius: 10px;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.legend-box {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 2px solid #e9ecef;
+}
+
+.legend-box.filled {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.legend-box.empty {
+  background: white;
+}
+
+.legend-text {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #495057;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .timetable-container {
+    padding: 1rem;
+  }
+
+  .timetable-title {
+    font-size: 1.5rem;
+  }
+
+  .day-name {
+    display: none;
+  }
+
+  .day-short {
+    display: block;
+  }
+
+  .schedule-cell {
+    min-height: 70px;
+    padding: 0.5rem;
+  }
+
+  .subject-name {
+    font-size: 0.85rem;
+  }
+
+  .teacher-name,
+  .room-info {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .timetable-header {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .timetable-info {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .time-column-header,
+  .day-header {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .time-cell {
+    padding: 0.5rem;
+  }
+
+  .schedule-cell {
+    min-height: 60px;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .timetable-container {
+    box-shadow: none;
+    background: white;
+  }
+
+  .schedule-cell:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .timetable-legend {
+    display: none;
+  }
+}
